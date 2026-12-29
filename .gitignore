@@ -1,0 +1,16 @@
+# secrets and certificates (made on the Pi, never shared)
+*.pem
+*.key
+*.crt
+.env*
+
+# per-robot state written by the bridge
+calibration.json
+leds.json
+*.log
+
+__pycache__/
+node_modules/
+*.bak*
+.DS_Store
+Thumbs.db

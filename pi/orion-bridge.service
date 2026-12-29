@@ -1,0 +1,15 @@
+[Unit]
+Description=Orion bridge (dashboard on :8765 / https :8443, servos, LEDs)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=%h/orion_bridge
+ExecStart=/usr/bin/python3 orion_bridge.py
+Restart=always
+RestartSec=2
+StandardOutput=append:%h/orion_bridge/bridge.log
+StandardError=append:%h/orion_bridge/bridge.log
+
+[Install]
+WantedBy=default.target

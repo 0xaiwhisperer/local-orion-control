@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TNKR · LEDs · Orion</title>
+<style>
+  :root { --bg:#0e1013; --panel:#16191e; --line:#2a2f38; --text:#e6e3dd; --muted:#8a909b; --amber:#ffb547; --green:#5ee08a; --red:#ff5c5c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, Segoe UI, sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 18px; }
+  h1 { font-size: 20px; letter-spacing: .2em; margin: 0 0 4px; }
+  h1 small { letter-spacing: 0; font-weight: 400; color: var(--muted); font-size: 13px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 0 0 10px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 14px 0; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button { font: inherit; color: var(--text); background: #232831; border: 1px solid var(--line); border-radius: 9px; padding: 9px 14px; cursor: pointer; }
+  button:hover { border-color: #47505f; }
+  button.on { border-color: var(--amber); color: var(--amber); }
+  input { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  input[type=range] { flex: 1; min-width: 160px; padding: 0; accent-color: var(--amber); }
+  input[type=color] { width: 54px; height: 40px; padding: 2px; cursor: pointer; }
+  .muted { color: var(--muted); } .ok { color: var(--green); } .bad { color: var(--red); } .warn { color: var(--amber); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #555; display: inline-block; }
+  .dot.ok { background: var(--green); } .dot.warn { background: var(--amber); } .dot.bad { background: var(--red); }
+  #strip { display: flex; gap: 4px; flex-wrap: wrap; padding: 14px; background: #07080a; border-radius: 10px; min-height: 52px; }
+  #strip i { width: 18px; height: 18px; border-radius: 50%; background: #111; transition: background .04s; }
+  .power { width: 64px; height: 34px; border-radius: 17px; background: #2a2f38; position: relative; border: none; padding: 0; }
+  .power::after { content: ''; position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; border-radius: 50%; background: #8a909b; transition: left .15s; }
+  .power.on { background: var(--amber); } .power.on::after { left: 34px; background: #1a1206; }
+  .fx { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 6px; }
+  .sw { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #0008; cursor: pointer; padding: 0; }
+  label.lbl { width: 92px; color: var(--muted); }
+  .val { width: 44px; text-align: right; font-variant-numeric: tabular-nums; }
+  #setup { display: none; }
+  code { background: #0b0d10; padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+  pre { background: #0b0d10; padding: 10px 12px; border-radius: 8px; overflow: auto; font-size: 13px; }
+</style>
+  <link rel="stylesheet" href="tnkr.css" />
+</head>
+<body>
+<div class="wrap">
+  <h1 class="tnkr-h1"><img src="img/tnkr/LOGOC.svg" alt="tnkr" /><span>LED strip</span><small>orion · lamp-01</small></h1>
+  <div class="row muted" style="margin:8px 0 0"><span id="dot" class="dot"></span><span id="status">connecting…</span></div>
+
+  <div class="card" id="setup">
+    <h2>Hardware setup needed</h2>
+    <p style="margin-top:0">On a Pi Zero 2 W a WS2812B strip can only be driven from the SPI pin, so the strip runs as a preview here until this is done:</p>
+    <ol style="line-height:1.7;padding-left:20px">
+      <li><b>Unplug both power supplies.</b> Move the strip's <b>DIN</b> wire from GPIO27 (pin 13) to <b>GPIO10 (pin 19)</b>.</li>
+      <li>Join the LED supply's <b>GND</b> to a Pi GND pin (pin 6, 9, 14, 20, 25, 30, 34 or 39). Without a shared ground the data signal has no reference and the strip flickers or stays dark. Don't connect the two 5 V supplies together.</li>
+      <li>Turn on SPI. In a terminal on Orion (it asks for your password), then reboot:
+        <pre>printf '\n[all]\ndtparam=spi=on\ncore_freq_min=500\n' | sudo tee -a /boot/firmware/config.txt
+sudo reboot</pre>
+      </li>
+    </ol>
+    <p class="muted" id="setupReason" style="margin-bottom:0"></p>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <h2 style="margin:0">Live preview</h2>
+      <div class="row"><span class="muted" id="fps"></span><button id="power" class="power" title="On / off"></button></div>
+    </div>
+    <div id="strip"></div>
+  </div>
+
+  <div class="card">
+    <h2>Colour</h2>
+    <div class="row" style="margin-bottom:12px">
+      <input type="color" id="color" />
+      <div class="row" id="swatches" style="gap:6px"></div>
+    </div>
+    <div class="row" style="margin-bottom:8px"><label class="lbl" for="brightness">Brightness</label><input type="range" id="brightness" min="0" max="100" /><span class="val" id="brightnessV"></span></div>
+    <div class="row"><label class="lbl" for="speed">Speed</label><input type="range" id="speed" min="1" max="100" /><span class="val" id="speedV"></span></div>
+  </div>
+
+  <div class="card">
+    <h2>Effect</h2>
+    <div class="fx" id="effects"></div>
+    <div class="row" style="margin-top:12px"><label class="lbl" for="color2">2nd colour</label><input type="color" id="color2" /><span class="muted">used by chase and comet</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Strip settings</h2>
+    <div class="row" style="margin-bottom:8px"><label class="lbl" for="count">LED count</label><input type="number" id="count" min="1" max="300" style="width:90px" /><span class="muted">pixels on the strip</span></div>
+    <div class="row"><label class="lbl" for="order">Colour order</label>
+      <select id="order" style="font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px">
+        <option>GRB</option><option>RGB</option><option>BRG</option><option>RBG</option><option>GBR</option><option>BGR</option>
+      </select><span class="muted">WS2812B is GRB. If red shows as green, change this.</span></div>
+    <p class="muted" style="margin-bottom:0">Each LED draws up to 60 mA at full white: 30 LEDs ≈ 1.8 A. Keep brightness modest if the 5 V supply is small.</p>
+  </div>
+  <p class="muted"><a href="index.html" style="color:var(--amber)">3D control</a> · <a href="motors.html" style="color:var(--amber)">Motor setup</a></p>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+// served by the bridge: talk to it directly. Opened elsewhere (dev server, file): use the address the dashboard connects to,
+// since some browsers cannot resolve orion.local
+// Find the bridge: this page's own server when the bridge served it, else every address we know of, first one that answers wins.
+// (Some browsers cannot resolve orion.local, so the dashboard's saved address and the Pi's LAN IP are tried too.)
+const PI_IP = '192.168.2.128';
+function candidates() {
+  const list = [];
+  if (location.protocol.startsWith('http') && location.port !== '5181') list.push(location.origin);
+  try { const u = new URL(JSON.parse(localStorage.getItem('orion.ws'))); list.push((u.protocol === 'wss:' ? 'https://' : 'http://') + u.host); } catch {}
+  try { const b = localStorage.getItem('orion.ledBase'); if (b) list.push(b); } catch {}
+  list.push(`http://${PI_IP}:8765`, 'http://orion.local:8765');
+  if (location.protocol === 'https:') list.push(`https://${PI_IP}:8443`, 'https://orion.local:8443');
+  return [...new Set(list)];
+}
+let BASE = candidates()[0], baseIdx = 0;
+const NAMES = { solid: 'Solid', breathe: 'Breathe', rainbow: 'Rainbow', rainbow_cycle: 'Rainbow wave', chase: 'Chase', comet: 'Comet', sparkle: 'Sparkle', fire: 'Fire', police: 'Police', ambulance: '🚑 Ambulance', beacon: '🟠 Hazard beacon', railroad: '🚦 Rail crossing', traffic: '🚥 Traffic light', runway: '✈️ Runway', candle: '🕯️ Candle', lightning: '⚡ Lightning', sunrise: '🌅 Sunrise', aurora: '🌌 Aurora', underwater: '🌊 Underwater', tv: '📺 TV glow', neon: '💡 Neon sign', paparazzi: '📸 Paparazzi', welding: '🔥 Welding', heartbeat: '❤️ Heartbeat' };
+const SWATCHES = ['ffffff', 'ffd2a0', 'ff8a2a', 'ff2a2a', 'ff2ad4', '8a2aff', '2a6bff', '2ad4ff', '2aff8a', 'd4ff2a'];
+let S = null, editing = 0;
+
+async function api(q = '', method = 'GET') {
+  let r;
+  try { r = await fetch(BASE + '/api/leds' + q, { method, cache: 'no-store', signal: AbortSignal.timeout(2500) }); }
+  catch (e) { // this address is dead: move on to the next one for the following poll
+    const c = candidates(); baseIdx = (baseIdx + 1) % c.length; BASE = c[baseIdx];
+    throw e;
+  }
+  try { localStorage.setItem('orion.ledBase', BASE); } catch {}
+  const d = await r.json();
+  if (d.error) throw new Error(d.error);
+  return d;
+}
+// coalesce rapid slider moves into one request every 60 ms
+let pending = {}, timer = null;
+function set(k, v) {
+  pending[k] = v; editing = Date.now();
+  if (!timer) timer = setTimeout(flush, 60);
+}
+async function flush() {
+  const q = new URLSearchParams(pending).toString(); pending = {}; timer = null;
+  try { render(await api('?' + q, 'POST')); } catch (e) { $('#status').textContent = e.message; }
+}
+
+function render(d) {
+  S = d;
+  const fresh = Date.now() - editing > 800; // don't fight the user's hand while they drag
+  $('#dot').className = 'dot ' + (d.available ? 'ok' : 'warn');
+  $('#status').textContent = d.available ? 'Strip connected: ' + d.status : 'Preview only: ' + d.status;
+  $('#setup').style.display = d.available ? 'none' : '';
+  $('#setupReason').textContent = 'Bridge says: ' + d.status;
+  $('#power').classList.toggle('on', d.on);
+  if (fresh) {
+    $('#color').value = '#' + d.color; $('#color2').value = '#' + d.color2;
+    $('#brightness').value = d.brightness; $('#speed').value = d.speed;
+    if (document.activeElement !== $('#count')) $('#count').value = d.count;
+    $('#order').value = d.order;
+  }
+  $('#brightnessV').textContent = $('#brightness').value + '%'; $('#speedV').textContent = $('#speed').value;
+  document.querySelectorAll('#effects button').forEach((b) => b.classList.toggle('on', b.dataset.fx === d.effect));
+  // preview: undo the gamma so the dots look like the LEDs do to an eye
+  const strip = $('#strip'), n = d.pixels.length / 6;
+  while (strip.children.length < n) strip.append(document.createElement('i'));
+  while (strip.children.length > n) strip.lastChild.remove();
+  for (let i = 0; i < n; i++) {
+    const c = [0, 2, 4].map((o) => Math.round(255 * Math.pow(parseInt(d.pixels.substr(i * 6 + o, 2), 16) / 255, 1 / 2.2)));
+    const lit = Math.max(...c);
+    strip.children[i].style.background = `rgb(${c})`;
+    strip.children[i].style.boxShadow = lit > 20 ? `0 0 ${4 + lit / 18}px rgb(${c})` : 'none';
+  }
+  $('#fps').textContent = d.fps ? d.fps + ' fps' : '';
+}
+
+for (const fx of Object.keys(NAMES)) {
+  const b = document.createElement('button'); b.textContent = NAMES[fx]; b.dataset.fx = fx;
+  b.onclick = () => set('effect', fx); $('#effects').append(b);
+}
+for (const c of SWATCHES) {
+  const b = document.createElement('button'); b.className = 'sw'; b.style.background = '#' + c; b.title = '#' + c;
+  b.onclick = () => { $('#color').value = '#' + c; set('color', c); if (S && !['solid', 'breathe', 'chase', 'comet', 'sparkle', 'neon'].includes(S.effect)) set('effect', 'solid'); };
+  $('#swatches').append(b);
+}
+$('#power').onclick = () => set('on', S ? !S.on : true);
+$('#color').oninput = (e) => set('color', e.target.value.slice(1));
+$('#color2').oninput = (e) => set('color2', e.target.value.slice(1));
+$('#brightness').oninput = (e) => { $('#brightnessV').textContent = e.target.value + '%'; set('brightness', e.target.value); };
+$('#speed').oninput = (e) => { $('#speedV').textContent = e.target.value; set('speed', e.target.value); };
+$('#count').onchange = (e) => set('count', e.target.value);
+$('#order').onchange = (e) => set('order', e.target.value);
+
+async function poll() {
+  try { if (!timer) render(await api()); } catch (e) { $('#dot').className = 'dot bad'; $('#status').textContent = 'Looking for the bridge… trying ' + BASE; }
+  setTimeout(poll, 100);
+}
+poll();
+</script>
+</body>
+</html>

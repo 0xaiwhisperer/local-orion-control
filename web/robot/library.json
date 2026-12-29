@@ -1,0 +1,2036 @@
+{
+ "poses": {
+  "lean_reach_low": {
+   "description": "Arm-led reach toward a desk point 28 cm ahead.",
+   "tags": [
+    "powered",
+    "idle_anchor",
+    "desk_reach"
+   ],
+   "positions": {
+    "base_yaw_joint": -0.04908738521234052,
+    "shoulder_pitch_joint": 1.705301045214602,
+    "elbow_pitch_joint": -1.2820389530342435,
+    "head_roll_joint": 0.01380582709097077,
+    "head_pitch_joint": 0.028152747332353317
+   }
+  },
+  "lean_reach_left": {
+   "description": "Arm-led open-elbow reach toward a desk point 28 cm away to the left.",
+   "tags": [
+    "powered",
+    "idle_anchor",
+    "desk_reach"
+   ],
+   "positions": {
+    "base_yaw_joint": -0.5990873852123406,
+    "shoulder_pitch_joint": 1.735301045214602,
+    "elbow_pitch_joint": -1.6820389530342437,
+    "head_roll_joint": 0.01380582709097077,
+    "head_pitch_joint": 0.3655897473323534
+   }
+  },
+  "lean_reach_right": {
+   "description": "Arm-led open-elbow reach toward a desk point 28 cm away to the right.",
+   "tags": [
+    "powered",
+    "idle_anchor",
+    "desk_reach"
+   ],
+   "positions": {
+    "base_yaw_joint": 0.5009126147876595,
+    "shoulder_pitch_joint": 1.735301045214602,
+    "elbow_pitch_joint": -1.6820389530342437,
+    "head_roll_joint": 0.01380582709097077,
+    "head_pitch_joint": 0.3655897473323534
+   }
+  },
+  "home": {
+   "description": "V2 powered home relative to mechanical rest.",
+   "tags": [
+    "powered",
+    "idle_anchor",
+    "home"
+   ],
+   "positions": {
+    "base_yaw_joint": 0.01091261478765948,
+    "shoulder_pitch_joint": 0.8633010452146022,
+    "elbow_pitch_joint": -1.1380389530342436,
+    "head_roll_joint": -0.007194172909029231,
+    "head_pitch_joint": -0.3593592526676467
+   }
+  },
+  "attentive": {
+   "description": "Raise the head toward a person while keeping a compact arm posture.",
+   "tags": [
+    "powered",
+    "idle_anchor"
+   ],
+   "positions": {
+    "base_yaw_joint": 0.01091261478765948,
+    "shoulder_pitch_joint": 0.7833010452146022,
+    "elbow_pitch_joint": -1.1130389530342437,
+    "head_roll_joint": -0.007194172909029231,
+    "head_pitch_joint": -0.4393592526676467
+   }
+  },
+  "delight": {
+   "description": "Lift the head and look up with an open, upright posture.",
+   "tags": [
+    "powered",
+    "idle_anchor"
+   ],
+   "positions": {
+    "base_yaw_joint": 0.01091261478765948,
+    "shoulder_pitch_joint": 0.7833010452146022,
+    "elbow_pitch_joint": -1.1780389530342437,
+    "head_roll_joint": -0.007194172909029231,
+    "head_pitch_joint": -0.5593592526676467
+   }
+  },
+  "rest": {
+   "description": "Torque-free mechanical rest; zero on every joint.",
+   "tags": [
+    "shutdown_only",
+    "mechanical_rest"
+   ],
+   "positions": {
+    "base_yaw_joint": 0.0,
+    "shoulder_pitch_joint": 0.0,
+    "elbow_pitch_joint": 0.0,
+    "head_roll_joint": 0.0,
+    "head_pitch_joint": 0.0
+   }
+  },
+  "look_left": {
+   "description": "Look left with a raised gaze and a bounded turn.",
+   "tags": [
+    "simulation_preview"
+   ],
+   "positions": {
+    "base_yaw_joint": -0.8377580409572782,
+    "shoulder_pitch_joint": 0.8183010452146021,
+    "elbow_pitch_joint": -1.1530389530342435,
+    "head_roll_joint": -0.4537856055185257,
+    "head_pitch_joint": -0.45935925266764666
+   }
+  },
+  "look_left_anticipation": {
+   "description": "Look left anticipation with a raised gaze and a bounded turn.",
+   "tags": [
+    "simulation_preview"
+   ],
+   "positions": {
+    "base_yaw_joint": 0.05235987755982989,
+    "shoulder_pitch_joint": 0.8483010452146021,
+    "elbow_pitch_joint": -1.1280389530342436,
+    "head_roll_joint": -0.13962634015954636,
+    "head_pitch_joint": -0.3843592526676467
+   }
+  },
+  "look_left_lean": {
+   "description": "Look left lean with a raised gaze and a bounded turn.",
+   "tags": [
+    "simulation_preview"
+   ],
+   "positions": {
+    "base_yaw_joint": -0.5934119456780721,
+    "shoulder_pitch_joint": 0.8833010452146022,
+    "elbow_pitch_joint": -1.1730389530342435,
+    "head_roll_joint": -0.3490658503988659,
+    "head_pitch_joint": -0.4793592526676467
+   }
+  },
+  "look_left_overshoot": {
+   "description": "Look left overshoot with a raised gaze and a bounded turn.",
+   "tags": [
+    "simulation_preview"
+   ],
+   "positions": {
+    "base_yaw_joint": -0.9424777960769379,
+    "shoulder_pitch_joint": 0.8183010452146021,
+    "elbow_pitch_joint": -1.1530389530342435,
+    "head_roll_joint": -0.5235987755982988,
+    "head_pitch_joint": -0.45935925266764666
+   }
+  },
+  "attention_left": {
+   "description": "Attention left with a raised gaze and a bounded turn.",
+   "tags": [
+    "simulation_preview"
+   ],
+   "positions": {
+    "base_yaw_joint": -0.3490658503988659,
+    "shoulder_pitch_joint": 0.8183010452146021,
+    "elbow_pitch_joint": -1.1530389530342435,
+    "head_roll_joint": -0.20943951023931956,
+    "head_pitch_joint": -0.45935925266764666
+   }
+  },
+  "attention_left_anticipation": {
+   "description": "Attention left anticipation with a raised gaze and a bounded turn.",
+   "tags": [
+    "simulation_preview"
+   ],
+   "positions": {
+    "base_yaw_joint": 0.03490658503988659,
+    "shoulder_pitch_joint": 0.8483010452146021,
+    "elbow_pitch_joint": -1.1280389530342436,
+    "head_roll_joint": -0.08726646259971647,
+    "head_pitch_joint": -0.3843592526676467
+   }
+  },
+  "attention_left_lean": {
+   "description": "Attention left lean with a raised gaze and a bounded turn.",
+   "tags": [
+    "simulation_preview"
+   ],
+   "positions": {
+    "base_yaw_joint": -0.2617993877991494,
+    "shoulder_pitch_joint": 0.8833010452146022,
+    "elbow_pitch_joint": -1.1730389530342435,
+    "head_roll_joint": -0.17453292519943295,
+    "head_pitch_joint": -0.4793592526676467
+   }
+  },
+  "attention_left_overshoot": {
+   "description": "Attention left overshoot with a raised gaze and a bounded turn.",
+   "tags": [
+    "simulation_preview"
+   ],
+   "positions": {
+    "base_yaw_joint": -0.4014257279586958,
+    "shoulder_pitch_joint": 0.8183010452146021,
+    "elbow_pitch_joint": -1.1530389530342435,
+    "head_roll_joint": -0.24434609527920614,
+    "head_pitch_joint": -0.45935925266764666
+   }
+  },
+  "look_right": {
+   "description": "Look right with a raised gaze and a bounded turn.",
+   "tags": [
+    "simulation_preview"
+   ],
+   "positions": {
+    "base_yaw_joint": 0.8377580409572782,
+    "shoulder_pitch_joint": 0.8183010452146021,
+    "elbow_pitch_joint": -1.1530389530342435,
+    "head_roll_joint": 0.4537856055185257,
+    "head_pitch_joint": -0.45935925266764666
+   }
+  },
+  "look_right_anticipation": {
+   "description": "Look right anticipation with a raised gaze and a bounded turn.",
+   "tags": [
+    "simulation_preview"
+   ],
+   "positions": {
+    "base_yaw_joint": -0.05235987755982989,
+    "shoulder_pitch_joint": 0.8483010452146021,
+    "elbow_pitch_joint": -1.1280389530342436,
+    "head_roll_joint": 0.13962634015954636,
+    "head_pitch_joint": -0.3843592526676467
+   }
+  },
+  "look_right_lean": {
+   "description": "Look right lean with a raised gaze and a bounded turn.",
+   "tags": [
+    "simulation_preview"
+   ],
+   "positions": {
+    "base_yaw_joint": 0.5934119456780721,
+    "shoulder_pitch_joint": 0.8833010452146022,
+    "elbow_pitch_joint": -1.1730389530342435,
+    "head_roll_joint": 0.3490658503988659,
+    "head_pitch_joint": -0.4793592526676467
+   }
+  },
+  "look_right_overshoot": {
+   "description": "Look right overshoot with a raised gaze and a bounded turn.",
+   "tags": [
+    "simulation_preview"
+   ],
+   "positions": {
+    "base_yaw_joint": 0.9424777960769379,
+    "shoulder_pitch_joint": 0.8183010452146021,
+    "elbow_pitch_joint": -1.1530389530342435,
+    "head_roll_joint": 0.5235987755982988,
+    "head_pitch_joint": -0.45935925266764666
+   }
+  },
+  "attention_right": {
+   "description": "Attention right with a raised gaze and a bounded turn.",
+   "tags": [
+    "simulation_preview"
+   ],
+   "positions": {
+    "base_yaw_joint": 0.3490658503988659,
+    "shoulder_pitch_joint": 0.8183010452146021,
+    "elbow_pitch_joint": -1.1530389530342435,
+    "head_roll_joint": 0.20943951023931956,
+    "head_pitch_joint": -0.45935925266764666
+   }
+  },
+  "attention_right_anticipation": {
+   "description": "Attention right anticipation with a raised gaze and a bounded turn.",
+   "tags": [
+    "simulation_preview"
+   ],
+   "positions": {
+    "base_yaw_joint": -0.03490658503988659,
+    "shoulder_pitch_joint": 0.8483010452146021,
+    "elbow_pitch_joint": -1.1280389530342436,
+    "head_roll_joint": 0.08726646259971647,
+    "head_pitch_joint": -0.3843592526676467
+   }
+  },
+  "attention_right_lean": {
+   "description": "Attention right lean with a raised gaze and a bounded turn.",
+   "tags": [
+    "simulation_preview"
+   ],
+   "positions": {
+    "base_yaw_joint": 0.2617993877991494,
+    "shoulder_pitch_joint": 0.8833010452146022,
+    "elbow_pitch_joint": -1.1730389530342435,
+    "head_roll_joint": 0.17453292519943295,
+    "head_pitch_joint": -0.4793592526676467
+   }
+  },
+  "attention_right_overshoot": {
+   "description": "Attention right overshoot with a raised gaze and a bounded turn.",
+   "tags": [
+    "simulation_preview"
+   ],
+   "positions": {
+    "base_yaw_joint": 0.4014257279586958,
+    "shoulder_pitch_joint": 0.8183010452146021,
+    "elbow_pitch_joint": -1.1530389530342435,
+    "head_roll_joint": 0.24434609527920614,
+    "head_pitch_joint": -0.45935925266764666
+   }
+  },
+  "home_low": {
+   "description": "Hold the head and arm slightly lower.",
+   "tags": [
+    "powered",
+    "idle_anchor"
+   ],
+   "positions": {
+    "base_yaw_joint": 0.01091261478765948,
+    "shoulder_pitch_joint": 0.8233010452146021,
+    "elbow_pitch_joint": -1.1280389530342436,
+    "head_roll_joint": -0.007194172909029231,
+    "head_pitch_joint": -0.27935925266764666
+   }
+  },
+  "home_attentive": {
+   "description": "Hold a slightly raised head and arm.",
+   "tags": [
+    "powered",
+    "idle_anchor"
+   ],
+   "positions": {
+    "base_yaw_joint": 0.01091261478765948,
+    "shoulder_pitch_joint": 0.8383010452146021,
+    "elbow_pitch_joint": -1.1480389530342436,
+    "head_roll_joint": -0.007194172909029231,
+    "head_pitch_joint": -0.4193592526676467
+   }
+  },
+  "home_window": {
+   "description": "Turn mildly to one side.",
+   "tags": [
+    "powered",
+    "idle_anchor"
+   ],
+   "positions": {
+    "base_yaw_joint": 0.5345113903859583,
+    "shoulder_pitch_joint": 0.8633010452146022,
+    "elbow_pitch_joint": -1.1380389530342436,
+    "head_roll_joint": -0.007194172909029231,
+    "head_pitch_joint": -0.3593592526676467
+   }
+  }
+ },
+ "motions": {
+  "arrival_notice": {
+   "name": "arrival_notice",
+   "description": "Raise and turn the head first, then rise into the attentive posture and return.",
+   "space": "anchor_relative",
+   "style": "return_home",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_roll_joint": -0.2,
+      "head_pitch_joint": -0.16
+     },
+     "duration": 0.4,
+     "arrival": "settle",
+     "marker": "arrival_head"
+    },
+    {
+     "offsets": {
+      "shoulder_pitch_joint": -0.1,
+      "elbow_pitch_joint": -0.16,
+      "head_pitch_joint": -0.18
+     },
+     "duration": 0.9,
+     "arrival": "settle",
+     "hold": 0.6,
+     "marker": "arrival_attentive"
+    },
+    {
+     "offsets": {},
+     "duration": 1.4,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "attention_left": {
+   "name": "attention_left",
+   "description": "A small grounded turn toward the confirmed speaker on the left.",
+   "space": "absolute",
+   "style": "expressive_turn",
+   "keyframes": [
+    {
+     "pose": "attention_left_anticipation",
+     "duration": 0.22,
+     "arrival": "through"
+    },
+    {
+     "pose": "attention_left_lean",
+     "duration": 0.42,
+     "arrival": "through",
+     "marker": "notice"
+    },
+    {
+     "pose": "attention_left_overshoot",
+     "duration": 0.28,
+     "arrival": "through"
+    },
+    {
+     "pose": "attention_left",
+     "duration": 0.38,
+     "arrival": "settle",
+     "marker": "settled"
+    }
+   ]
+  },
+  "attention_right": {
+   "name": "attention_right",
+   "description": "A small grounded turn toward the confirmed speaker on the right.",
+   "space": "absolute",
+   "style": "expressive_turn",
+   "keyframes": [
+    {
+     "pose": "attention_right_anticipation",
+     "duration": 0.22,
+     "arrival": "through"
+    },
+    {
+     "pose": "attention_right_lean",
+     "duration": 0.42,
+     "arrival": "through",
+     "marker": "notice"
+    },
+    {
+     "pose": "attention_right_overshoot",
+     "duration": 0.28,
+     "arrival": "through"
+    },
+    {
+     "pose": "attention_right",
+     "duration": 0.38,
+     "arrival": "settle",
+     "marker": "settled"
+    }
+   ]
+  },
+  "delight_lift": {
+   "name": "delight_lift",
+   "description": "Lift the head and look up into the delight posture.",
+   "space": "absolute",
+   "style": "quick_reaction",
+   "keyframes": [
+    {
+     "pose": "delight",
+     "duration": 0.75,
+     "arrival": "settle",
+     "marker": "delight"
+    }
+   ]
+  },
+  "farewell_watch": {
+   "name": "farewell_watch",
+   "description": "Watch the place where the person left, sigh gently, and return.",
+   "space": "anchor_relative",
+   "style": "return_home",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_roll_joint": 0.1
+     },
+     "duration": 0.4,
+     "arrival": "through",
+     "marker": "farewell_head"
+    },
+    {
+     "offsets": {
+      "base_yaw_joint": 0.2,
+      "head_roll_joint": 0.1
+     },
+     "duration": 0.9,
+     "arrival": "settle",
+     "hold": 1.5,
+     "marker": "farewell_watch"
+    },
+    {
+     "offsets": {
+      "base_yaw_joint": 0.2,
+      "head_roll_joint": 0.1,
+      "head_pitch_joint": 0.14,
+      "shoulder_pitch_joint": -0.05
+     },
+     "duration": 1.2,
+     "arrival": "settle",
+     "hold": 0.8,
+     "marker": "farewell_sigh"
+    },
+    {
+     "offsets": {},
+     "duration": 2.0,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "idle_attentive_hold": {
+   "name": "idle_attentive_hold",
+   "description": "Raise the gaze and lift the arm slowly while holding an attentive posture.",
+   "space": "anchor_relative",
+   "style": "attentive",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_pitch_joint": -0.20943951023931956,
+      "shoulder_pitch_joint": -0.0414,
+      "elbow_pitch_joint": -0.1407
+     },
+     "duration": 0.7765225933202358,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "head_roll_joint": 0.04,
+      "head_pitch_joint": -0.08377580409572782,
+      "elbow_pitch_joint": -0.0503,
+      "shoulder_pitch_joint": -0.0246
+     },
+     "duration": 0.6446463654223968,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 0.8288310412573674,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "idle_breathe": {
+   "name": "idle_breathe",
+   "description": "Raise the head slowly, lift the arm with it, and settle back.",
+   "space": "anchor_relative",
+   "style": "living_idle",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_pitch_joint": -0.20943951023931956,
+      "shoulder_pitch_joint": -0.0414,
+      "elbow_pitch_joint": -0.1457
+     },
+     "duration": 1.1638934560999672,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "head_pitch_joint": -0.08377580409572782,
+      "shoulder_pitch_joint": -0.0176,
+      "elbow_pitch_joint": -0.0583
+     },
+     "duration": 0.9782966129562645,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 1.2578099309437687,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "idle_directional_hold": {
+   "name": "idle_directional_hold",
+   "description": "Raise the gaze and lift the arm slowly while holding a directional or desk anchor.",
+   "space": "anchor_relative",
+   "style": "living_idle",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_pitch_joint": -0.20943951023931956,
+      "shoulder_pitch_joint": -0.0414,
+      "elbow_pitch_joint": -0.1407
+     },
+     "duration": 0.7531075304176259,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "head_roll_joint": 0.04,
+      "head_pitch_joint": -0.08377580409572782,
+      "elbow_pitch_joint": -0.0503,
+      "shoulder_pitch_joint": -0.0246
+     },
+     "duration": 0.6330154554422888,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 0.8138770141400856,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "idle_head_curiosity": {
+   "name": "idle_head_curiosity",
+   "description": "Raise the gaze and turn the neck slowly to inspect the surroundings, with a small arm lift.",
+   "space": "anchor_relative",
+   "style": "living_idle",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_roll_joint": 0.20943951023931956,
+      "head_pitch_joint": -0.14,
+      "elbow_pitch_joint": -0.084,
+      "shoulder_pitch_joint": -0.0838
+     },
+     "duration": 0.75,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "head_roll_joint": 0.08377580409572782,
+      "head_pitch_joint": -0.06,
+      "elbow_pitch_joint": -0.036,
+      "shoulder_pitch_joint": -0.0341
+     },
+     "duration": 0.65,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 0.85,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "idle_micro_glance": {
+   "name": "idle_micro_glance",
+   "description": "Turn the base slowly for a brief glance while the arm eases back, with a full return.",
+   "space": "anchor_relative",
+   "style": "living_idle",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "base_yaw_joint": 0.20943951023931956,
+      "head_roll_joint": -0.07,
+      "shoulder_pitch_joint": -0.0838
+     },
+     "duration": 0.65,
+     "arrival": "settle",
+     "hold": 0.75,
+     "marker": "glance_fixation"
+    },
+    {
+     "offsets": {
+      "base_yaw_joint": 0.08377580409572782,
+      "head_roll_joint": -0.03,
+      "shoulder_pitch_joint": -0.0341
+     },
+     "duration": 0.55,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 0.75,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "idle_shoulder_adjust": {
+   "name": "idle_shoulder_adjust",
+   "description": "Redistribute the shoulder and elbow slowly, then return.",
+   "space": "anchor_relative",
+   "style": "living_idle",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "shoulder_pitch_joint": -0.20943951023931956,
+      "elbow_pitch_joint": 0.1,
+      "head_pitch_joint": 0.03
+     },
+     "duration": 0.8,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "shoulder_pitch_joint": -0.08377580409572782,
+      "elbow_pitch_joint": 0.04,
+      "head_pitch_joint": 0.01
+     },
+     "duration": 0.65,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 0.9,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "idle_soft_head_shake": {
+   "name": "idle_soft_head_shake",
+   "description": "Turn the neck slowly left and right while the arm eases back, with a soft return.",
+   "space": "anchor_relative",
+   "style": "living_idle",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "base_yaw_joint": -0.03,
+      "head_roll_joint": -0.20943951023931956,
+      "shoulder_pitch_joint": -0.0718
+     },
+     "duration": 0.5,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "base_yaw_joint": 0.03,
+      "head_roll_joint": 0.20943951023931956,
+      "shoulder_pitch_joint": -0.0718
+     },
+     "duration": 0.55,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "base_yaw_joint": -0.01,
+      "head_roll_joint": -0.07330382858376185,
+      "shoulder_pitch_joint": -0.025
+     },
+     "duration": 0.45,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 0.65,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "idle_weight_shift": {
+   "name": "idle_weight_shift",
+   "description": "Shift the shoulder and elbow slowly, then restore their balance.",
+   "space": "anchor_relative",
+   "style": "living_idle",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "base_yaw_joint": -0.006,
+      "head_roll_joint": 0.0048
+     },
+     "duration": 0.0656,
+     "arrival": "through",
+     "marker": "idle_head_start"
+    },
+    {
+     "offsets": {
+      "base_yaw_joint": -0.05,
+      "shoulder_pitch_joint": -0.20943951023931956,
+      "elbow_pitch_joint": 0.12,
+      "head_roll_joint": 0.04
+     },
+     "duration": 0.9344,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "base_yaw_joint": -0.02,
+      "shoulder_pitch_joint": -0.08377580409572782,
+      "elbow_pitch_joint": 0.05,
+      "head_roll_joint": 0.015
+     },
+     "duration": 0.8,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 1.0,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "listen_lean_in": {
+   "name": "listen_lean_in",
+   "description": "Pull back a little, lean toward the speaker, hold, and return.",
+   "space": "anchor_relative",
+   "style": "attentive",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "shoulder_pitch_joint": -0.03,
+      "head_pitch_joint": -0.03
+     },
+     "duration": 0.3,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "shoulder_pitch_joint": 0.2,
+      "elbow_pitch_joint": -0.06,
+      "head_pitch_joint": -0.16
+     },
+     "duration": 1.0,
+     "arrival": "settle",
+     "marker": "listen_hold",
+     "hold": 0.5
+    },
+    {
+     "offsets": {},
+     "duration": 1.2,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "look_around": {
+   "name": "look_around",
+   "description": "Deliberate three-stop desk search, neck leading the base, then returning to its anchor.",
+   "space": "anchor_relative",
+   "style": "speaking_calm",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_roll_joint": 0.025,
+      "head_pitch_joint": -0.02
+     },
+     "duration": 0.35,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "head_roll_joint": -0.12,
+      "head_pitch_joint": 0.18
+     },
+     "duration": 0.65,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "base_yaw_joint": -0.35,
+      "head_roll_joint": -0.05,
+      "head_pitch_joint": 0.18
+     },
+     "duration": 1.6,
+     "arrival": "settle",
+     "hold": 0.4,
+     "marker": "search_left"
+    },
+    {
+     "offsets": {
+      "base_yaw_joint": -0.35,
+      "head_roll_joint": 0.12,
+      "head_pitch_joint": 0.18
+     },
+     "duration": 0.65,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "head_pitch_joint": 0.18
+     },
+     "duration": 1.6,
+     "arrival": "settle",
+     "hold": 0.4,
+     "marker": "search_centre"
+    },
+    {
+     "offsets": {
+      "head_roll_joint": 0.12,
+      "head_pitch_joint": 0.18
+     },
+     "duration": 0.65,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "base_yaw_joint": 0.35,
+      "head_roll_joint": 0.05,
+      "head_pitch_joint": 0.18
+     },
+     "duration": 1.6,
+     "arrival": "settle",
+     "hold": 0.4,
+     "marker": "search_right"
+    },
+    {
+     "offsets": {},
+     "duration": 2.8,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "look_at_left": {
+   "name": "look_at_left",
+   "description": "Turn directly toward the predefined target on Orion's left.",
+   "space": "absolute",
+   "style": "attentive",
+   "keyframes": [
+    {
+     "pose": "look_left",
+     "duration": 1.2,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "look_at_left_expressive": {
+   "name": "look_at_left_expressive",
+   "description": "Notice, lean toward, and settle on the predefined left target.",
+   "space": "absolute",
+   "style": "expressive_turn",
+   "keyframes": [
+    {
+     "pose": "look_left_anticipation",
+     "duration": 0.25,
+     "arrival": "through"
+    },
+    {
+     "pose": "look_left_lean",
+     "duration": 0.4,
+     "arrival": "through",
+     "marker": "notice"
+    },
+    {
+     "pose": "look_left_overshoot",
+     "duration": 0.3,
+     "arrival": "through"
+    },
+    {
+     "pose": "look_left",
+     "duration": 0.35,
+     "arrival": "settle",
+     "marker": "settled"
+    }
+   ]
+  },
+  "look_at_right": {
+   "name": "look_at_right",
+   "description": "Turn directly toward the predefined target on Orion's right.",
+   "space": "absolute",
+   "style": "attentive",
+   "keyframes": [
+    {
+     "pose": "look_right",
+     "duration": 1.2,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "look_at_right_expressive": {
+   "name": "look_at_right_expressive",
+   "description": "Notice, lean toward, and settle on the predefined right target.",
+   "space": "absolute",
+   "style": "expressive_turn",
+   "keyframes": [
+    {
+     "pose": "look_right_anticipation",
+     "duration": 0.25,
+     "arrival": "through"
+    },
+    {
+     "pose": "look_right_lean",
+     "duration": 0.4,
+     "arrival": "through",
+     "marker": "notice"
+    },
+    {
+     "pose": "look_right_overshoot",
+     "duration": 0.3,
+     "arrival": "through"
+    },
+    {
+     "pose": "look_right",
+     "duration": 0.35,
+     "arrival": "settle",
+     "marker": "settled"
+    }
+   ]
+  },
+  "mutual_gaze_away": {
+   "name": "mutual_gaze_away",
+   "description": "Turn the neck aside with a raised gaze and a small arm lift, then return.",
+   "space": "anchor_relative",
+   "style": "attentive",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_roll_joint": -0.17453292519943295,
+      "head_pitch_joint": -0.1,
+      "elbow_pitch_joint": -0.06,
+      "shoulder_pitch_joint": -0.0674
+     },
+     "duration": 0.55,
+     "arrival": "settle",
+     "hold": 0.35,
+     "marker": "look_away"
+    },
+    {
+     "offsets": {},
+     "duration": 0.85,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "mutual_gaze_hi": {
+   "name": "mutual_gaze_hi",
+   "description": "Raise the gaze and lift the arm in a clear greeting, then return.",
+   "space": "anchor_relative",
+   "style": "attentive",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_pitch_joint": -0.17453292519943295,
+      "elbow_pitch_joint": -0.1047,
+      "shoulder_pitch_joint": -0.0262
+     },
+     "duration": 0.28,
+     "arrival": "through",
+     "marker": "hi"
+    },
+    {
+     "offsets": {
+      "head_pitch_joint": -0.05235987755982989,
+      "elbow_pitch_joint": -0.0314,
+      "shoulder_pitch_joint": -0.0079
+     },
+     "duration": 0.32,
+     "arrival": "settle"
+    },
+    {
+     "offsets": {},
+     "duration": 0.75,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "mutual_gaze_notice": {
+   "name": "mutual_gaze_notice",
+   "description": "Raise the gaze, turn the neck with curiosity while the arm lifts, and return.",
+   "space": "anchor_relative",
+   "style": "attentive",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_pitch_joint": -0.17453292519943295,
+      "elbow_pitch_joint": -0.1047,
+      "shoulder_pitch_joint": -0.0262
+     },
+     "duration": 0.4,
+     "arrival": "settle",
+     "hold": 0.15,
+     "marker": "meet"
+    },
+    {
+     "offsets": {
+      "head_pitch_joint": -0.17453292519943295,
+      "head_roll_joint": 0.17453292519943295,
+      "elbow_pitch_joint": -0.1047,
+      "shoulder_pitch_joint": -0.0785
+     },
+     "duration": 0.6,
+     "arrival": "settle",
+     "hold": 2.0,
+     "marker": "curious"
+    },
+    {
+     "offsets": {},
+     "duration": 0.9,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "mutual_gaze_notice_demo": {
+   "name": "mutual_gaze_notice_demo",
+   "description": "Meet the look with a clear nod, turn the neck with curiosity, and return.",
+   "space": "anchor_relative",
+   "style": "attentive",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_pitch_joint": -0.2
+     },
+     "duration": 0.35,
+     "arrival": "settle",
+     "hold": 0.1,
+     "marker": "meet"
+    },
+    {
+     "offsets": {
+      "head_pitch_joint": -0.06
+     },
+     "duration": 0.25,
+     "arrival": "through",
+     "marker": "nod"
+    },
+    {
+     "offsets": {
+      "head_pitch_joint": -0.2
+     },
+     "duration": 0.25,
+     "arrival": "settle"
+    },
+    {
+     "offsets": {
+      "head_pitch_joint": -0.2,
+      "head_roll_joint": 0.26
+     },
+     "duration": 0.6,
+     "arrival": "settle",
+     "hold": 2.0,
+     "marker": "curious"
+    },
+    {
+     "offsets": {},
+     "duration": 0.9,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "peek_new_object": {
+   "name": "peek_new_object",
+   "description": "Arm-led desk peek with a curious neck turn and a full anchor return.",
+   "space": "anchor_relative",
+   "style": "speaking_calm",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "shoulder_pitch_joint": -0.03,
+      "elbow_pitch_joint": 0.005
+     },
+     "duration": 0.35,
+     "arrival": "settle",
+     "marker": "pullback"
+    },
+    {
+     "offsets": {
+      "shoulder_pitch_joint": 0.2,
+      "elbow_pitch_joint": -0.035
+     },
+     "duration": 0.65,
+     "arrival": "settle",
+     "marker": "arm_lead"
+    },
+    {
+     "offsets": {
+      "shoulder_pitch_joint": 0.6,
+      "elbow_pitch_joint": -0.1,
+      "head_pitch_joint": 0.25
+     },
+     "duration": 2.5,
+     "arrival": "settle",
+     "hold": 0.4,
+     "marker": "reach"
+    },
+    {
+     "offsets": {
+      "shoulder_pitch_joint": 0.6,
+      "elbow_pitch_joint": -0.1,
+      "head_pitch_joint": 0.25,
+      "head_roll_joint": 0.06
+     },
+     "duration": 0.55,
+     "arrival": "settle",
+     "hold": 0.45,
+     "marker": "curious"
+    },
+    {
+     "offsets": {},
+     "duration": 3.0,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "pet_notice": {
+   "name": "pet_notice",
+   "description": "Lift into delight, follow the pet briefly, and return to the held anchor.",
+   "space": "anchor_relative",
+   "style": "speaking_calm",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "shoulder_pitch_joint": 0.005,
+      "elbow_pitch_joint": 0.003
+     },
+     "duration": 0.3,
+     "arrival": "settle",
+     "marker": "compression"
+    },
+    {
+     "offsets": {
+      "shoulder_pitch_joint": -0.08,
+      "elbow_pitch_joint": -0.04,
+      "head_pitch_joint": -0.2
+     },
+     "duration": 0.8,
+     "arrival": "settle",
+     "marker": "delight"
+    },
+    {
+     "offsets": {
+      "shoulder_pitch_joint": -0.08,
+      "elbow_pitch_joint": -0.04,
+      "head_pitch_joint": -0.2,
+      "head_roll_joint": 0.06
+     },
+     "duration": 0.25,
+     "arrival": "settle",
+     "marker": "pet_head"
+    },
+    {
+     "offsets": {
+      "shoulder_pitch_joint": -0.08,
+      "elbow_pitch_joint": -0.04,
+      "head_pitch_joint": -0.2,
+      "head_roll_joint": 0.06
+     },
+     "duration": 0.35,
+     "arrival": "settle",
+     "hold": 3.0,
+     "marker": "pet_track"
+    },
+    {
+     "offsets": {},
+     "duration": 3.0,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "return_home": {
+   "name": "return_home",
+   "description": "Move from the current joint state to Orion's home pose.",
+   "space": "absolute",
+   "style": "return_home",
+   "keyframes": [
+    {
+     "pose": "home",
+     "duration": 1.6,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "sleep_settle": {
+   "name": "sleep_settle",
+   "description": "Lift a little, then sink the head and arm slowly, and return.",
+   "space": "anchor_relative",
+   "style": "living_idle",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_pitch_joint": -0.05,
+      "elbow_pitch_joint": -0.04
+     },
+     "duration": 0.4,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "shoulder_pitch_joint": -0.1,
+      "elbow_pitch_joint": 0.24,
+      "head_pitch_joint": 0.32
+     },
+     "duration": 1.6,
+     "arrival": "settle",
+     "hold": 0.5,
+     "marker": "sleep_settle"
+    },
+    {
+     "offsets": {},
+     "duration": 1.1,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "speak_calm_sway": {
+   "name": "speak_calm_sway",
+   "description": "Sway the neck and arm with alternating raised and lowered gaze.",
+   "space": "anchor_relative",
+   "style": "speaking_calm",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_roll_joint": 0.24,
+      "shoulder_pitch_joint": -0.07,
+      "elbow_pitch_joint": 0.05,
+      "head_pitch_joint": -0.09
+     },
+     "duration": 0.52,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "head_roll_joint": -0.2,
+      "shoulder_pitch_joint": 0.06,
+      "elbow_pitch_joint": -0.05,
+      "head_pitch_joint": 0.07
+     },
+     "duration": 0.58,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 0.6,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "speak_emphasis_nod": {
+   "name": "speak_emphasis_nod",
+   "description": "Nod down at a phrase boundary, lift back, and settle at the anchor.",
+   "space": "anchor_relative",
+   "style": "speaking_emphatic",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_pitch_joint": 0.20943951023931956,
+      "shoulder_pitch_joint": -0.01
+     },
+     "duration": 0.22,
+     "arrival": "through",
+     "marker": "emphasis"
+    },
+    {
+     "offsets": {
+      "head_pitch_joint": -0.03490658503988659,
+      "elbow_pitch_joint": 0.01
+     },
+     "duration": 0.25,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 0.32,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "speak_explanatory_lean": {
+   "name": "speak_explanatory_lean",
+   "description": "Lean forward with a raised gaze for explanatory emphasis, then return.",
+   "space": "anchor_relative",
+   "style": "speaking_calm",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "shoulder_pitch_joint": 0.2,
+      "elbow_pitch_joint": -0.22,
+      "head_pitch_joint": -0.14
+     },
+     "duration": 0.46,
+     "arrival": "through",
+     "marker": "phrase"
+    },
+    {
+     "offsets": {
+      "shoulder_pitch_joint": 0.09,
+      "elbow_pitch_joint": -0.1,
+      "head_roll_joint": -0.1,
+      "head_pitch_joint": -0.04
+     },
+     "duration": 0.42,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 0.56,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "speak_react_agree": {
+   "name": "speak_react_agree",
+   "description": "Make two clear downward nods with the arm dipping along.",
+   "space": "anchor_relative",
+   "style": "attentive",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_pitch_joint": 0.20943951023931956,
+      "elbow_pitch_joint": 0.1257,
+      "shoulder_pitch_joint": 0.0628
+     },
+     "duration": 0.26,
+     "arrival": "through",
+     "marker": "agree"
+    },
+    {
+     "offsets": {
+      "head_pitch_joint": -0.03490658503988659,
+      "elbow_pitch_joint": -0.0209,
+      "shoulder_pitch_joint": -0.0052
+     },
+     "duration": 0.22,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "head_pitch_joint": 0.17453292519943295,
+      "elbow_pitch_joint": 0.1047,
+      "shoulder_pitch_joint": 0.0524
+     },
+     "duration": 0.22,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 0.3,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "speak_react_curious": {
+   "name": "speak_react_curious",
+   "description": "Raise the gaze and turn the neck with a slight upright lean.",
+   "space": "anchor_relative",
+   "style": "attentive",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_roll_joint": 0.2,
+      "head_pitch_joint": -0.16,
+      "base_yaw_joint": 0.06,
+      "shoulder_pitch_joint": -0.015,
+      "elbow_pitch_joint": -0.02
+     },
+     "duration": 0.34,
+     "arrival": "settle",
+     "hold": 0.3,
+     "marker": "curious"
+    },
+    {
+     "offsets": {},
+     "duration": 0.4,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "speak_react_disagree": {
+   "name": "speak_react_disagree",
+   "description": "A clear three-beat head shake led by the neck, with the base following.",
+   "space": "anchor_relative",
+   "style": "attentive",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_roll_joint": -0.28,
+      "base_yaw_joint": -0.1
+     },
+     "duration": 0.24,
+     "arrival": "through",
+     "marker": "disagree"
+    },
+    {
+     "offsets": {
+      "head_roll_joint": 0.28,
+      "base_yaw_joint": 0.1
+     },
+     "duration": 0.28,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "head_roll_joint": -0.16,
+      "base_yaw_joint": -0.05
+     },
+     "duration": 0.24,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 0.28,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "speak_react_happy": {
+   "name": "speak_react_happy",
+   "description": "Lift the head and gaze with two bright upward bounces.",
+   "space": "anchor_relative",
+   "style": "attentive",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_pitch_joint": -0.2,
+      "shoulder_pitch_joint": -0.07,
+      "elbow_pitch_joint": -0.05
+     },
+     "duration": 0.28,
+     "arrival": "through",
+     "marker": "happy"
+    },
+    {
+     "offsets": {
+      "head_pitch_joint": -0.06,
+      "shoulder_pitch_joint": -0.02,
+      "elbow_pitch_joint": -0.01
+     },
+     "duration": 0.2,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "head_pitch_joint": -0.17,
+      "shoulder_pitch_joint": -0.06,
+      "elbow_pitch_joint": -0.04
+     },
+     "duration": 0.2,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 0.35,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "speak_react_laugh": {
+   "name": "speak_react_laugh",
+   "description": "Make three raised head bounces with the arm bouncing along.",
+   "space": "anchor_relative",
+   "style": "attentive",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_pitch_joint": -0.18,
+      "shoulder_pitch_joint": -0.067,
+      "elbow_pitch_joint": -0.128
+     },
+     "duration": 0.17,
+     "arrival": "through",
+     "marker": "laugh"
+    },
+    {
+     "offsets": {
+      "head_pitch_joint": -0.05,
+      "shoulder_pitch_joint": -0.0225,
+      "elbow_pitch_joint": -0.03
+     },
+     "duration": 0.15,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "head_pitch_joint": -0.17,
+      "shoulder_pitch_joint": -0.0655,
+      "elbow_pitch_joint": -0.122
+     },
+     "duration": 0.15,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "head_pitch_joint": -0.05,
+      "shoulder_pitch_joint": -0.0175,
+      "elbow_pitch_joint": -0.03
+     },
+     "duration": 0.15,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "head_pitch_joint": -0.15,
+      "shoulder_pitch_joint": -0.0525,
+      "elbow_pitch_joint": -0.105
+     },
+     "duration": 0.15,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 0.3,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "speak_react_shy": {
+   "name": "speak_react_shy",
+   "description": "Turn away and lower the head, peek back, then return.",
+   "space": "anchor_relative",
+   "style": "attentive",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_roll_joint": 0.44,
+      "head_pitch_joint": 0.175
+     },
+     "duration": 0.42,
+     "arrival": "settle",
+     "hold": 0.15,
+     "marker": "shy"
+    },
+    {
+     "offsets": {
+      "head_roll_joint": 0.21,
+      "head_pitch_joint": 0.1
+     },
+     "duration": 0.27,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 0.36,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "speak_react_sorry": {
+   "name": "speak_react_sorry",
+   "description": "Shrink back and lower the head after a mistake.",
+   "space": "anchor_relative",
+   "style": "attentive",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "shoulder_pitch_joint": -0.1,
+      "head_pitch_joint": 0.31
+     },
+     "duration": 0.6,
+     "arrival": "settle",
+     "hold": 0.35,
+     "marker": "sorry"
+    },
+    {
+     "offsets": {},
+     "duration": 0.6,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "speak_react_surprised": {
+   "name": "speak_react_surprised",
+   "description": "Pull the arm back and raise the head for a surprised pause.",
+   "space": "anchor_relative",
+   "style": "attentive",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_pitch_joint": -0.22,
+      "shoulder_pitch_joint": -0.12,
+      "elbow_pitch_joint": -0.02
+     },
+     "duration": 0.2,
+     "arrival": "settle",
+     "hold": 0.25,
+     "marker": "surprised"
+    },
+    {
+     "offsets": {},
+     "duration": 0.45,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "speak_react_sympathy": {
+   "name": "speak_react_sympathy",
+   "description": "Sink with the head down, the arm lowered and a soft turn, hold, and rise.",
+   "space": "anchor_relative",
+   "style": "attentive",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "shoulder_pitch_joint": 0.06,
+      "elbow_pitch_joint": 0.22,
+      "head_pitch_joint": 0.22,
+      "head_roll_joint": 0.12
+     },
+     "duration": 0.8,
+     "arrival": "settle",
+     "marker": "sympathy",
+     "hold": 0.5
+    },
+    {
+     "offsets": {},
+     "duration": 0.7,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "speak_react_thinking": {
+   "name": "speak_react_thinking",
+   "description": "Look aside and slightly up during a thoughtful pause.",
+   "space": "anchor_relative",
+   "style": "attentive",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "base_yaw_joint": -0.18,
+      "head_pitch_joint": -0.14,
+      "head_roll_joint": -0.1,
+      "shoulder_pitch_joint": -0.025
+     },
+     "duration": 0.38,
+     "arrival": "settle",
+     "hold": 0.35,
+     "marker": "thinking"
+    },
+    {
+     "offsets": {},
+     "duration": 0.42,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "speak_react_unsure": {
+   "name": "speak_react_unsure",
+   "description": "Look slightly down while turning the neck from side to side, with the arm easing back.",
+   "space": "anchor_relative",
+   "style": "attentive",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_roll_joint": 0.19,
+      "base_yaw_joint": 0.05,
+      "head_pitch_joint": 0.08,
+      "elbow_pitch_joint": 0.048,
+      "shoulder_pitch_joint": -0.048
+     },
+     "duration": 0.32,
+     "arrival": "through",
+     "marker": "unsure"
+    },
+    {
+     "offsets": {
+      "head_roll_joint": -0.17,
+      "base_yaw_joint": -0.05,
+      "head_pitch_joint": 0.08,
+      "elbow_pitch_joint": 0.048,
+      "shoulder_pitch_joint": -0.042
+     },
+     "duration": 0.38,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 0.35,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "speak_reflective_tilt": {
+   "name": "speak_reflective_tilt",
+   "description": "Turn the neck aside, lower the gaze and ease back, then return quietly.",
+   "space": "anchor_relative",
+   "style": "speaking_calm",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_roll_joint": 0.26,
+      "head_pitch_joint": 0.18,
+      "shoulder_pitch_joint": -0.08,
+      "elbow_pitch_joint": 0.06
+     },
+     "duration": 0.52,
+     "arrival": "through",
+     "marker": "reflection"
+    },
+    {
+     "offsets": {
+      "head_roll_joint": 0.12,
+      "head_pitch_joint": 0.08,
+      "shoulder_pitch_joint": -0.03,
+      "elbow_pitch_joint": 0.02
+     },
+     "duration": 0.48,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 0.66,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "think_beat_a": {
+   "name": "think_beat_a",
+   "description": "Glance up and aside to think, hold, and return.",
+   "space": "anchor_relative",
+   "style": "thinking",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_roll_joint": 0.44,
+      "head_pitch_joint": -0.28,
+      "base_yaw_joint": 0.06,
+      "shoulder_pitch_joint": -0.06
+     },
+     "duration": 0.8,
+     "arrival": "settle",
+     "hold": 0.5,
+     "marker": "think_glance"
+    },
+    {
+     "offsets": {},
+     "duration": 0.9,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "think_beat_b": {
+   "name": "think_beat_b",
+   "description": "Lower the head and sink a little in thought, hold, and return.",
+   "space": "anchor_relative",
+   "style": "thinking",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_pitch_joint": 0.38,
+      "shoulder_pitch_joint": -0.1,
+      "elbow_pitch_joint": 0.2,
+      "head_roll_joint": -0.14
+     },
+     "duration": 0.8,
+     "arrival": "settle",
+     "hold": 0.5,
+     "marker": "think_settle"
+    },
+    {
+     "offsets": {},
+     "duration": 0.9,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "wake_stretch": {
+   "name": "wake_stretch",
+   "description": "Dip, stretch tall with the head up, shake out, and settle.",
+   "space": "anchor_relative",
+   "style": "living_idle",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_pitch_joint": 0.1
+     },
+     "duration": 0.45,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "shoulder_pitch_joint": -0.04,
+      "elbow_pitch_joint": -0.46,
+      "head_pitch_joint": -0.14
+     },
+     "duration": 1.2,
+     "arrival": "settle",
+     "marker": "wake_stretch",
+     "hold": 0.6
+    },
+    {
+     "offsets": {
+      "shoulder_pitch_joint": -0.04,
+      "elbow_pitch_joint": -0.4,
+      "head_pitch_joint": -0.1,
+      "head_roll_joint": 0.16
+     },
+     "duration": 0.3,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "shoulder_pitch_joint": -0.04,
+      "elbow_pitch_joint": -0.4,
+      "head_pitch_joint": -0.1,
+      "head_roll_joint": -0.16
+     },
+     "duration": 0.35,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "head_pitch_joint": 0.04
+     },
+     "duration": 1.0,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 0.5,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "wave_back": {
+   "name": "wave_back",
+   "description": "Turn the head to the person, lift the arm, sway it side to side as a wave, nod, and return.",
+   "space": "anchor_relative",
+   "style": "return_home",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_pitch_joint": 0.06
+     },
+     "duration": 0.3,
+     "arrival": "through",
+     "marker": "wave_dip"
+    },
+    {
+     "offsets": {
+      "shoulder_pitch_joint": -0.07,
+      "elbow_pitch_joint": 0.02,
+      "head_pitch_joint": -0.1
+     },
+     "duration": 0.45,
+     "arrival": "through",
+     "marker": "wave_lift"
+    },
+    {
+     "offsets": {
+      "base_yaw_joint": 0.28,
+      "head_roll_joint": -0.14,
+      "shoulder_pitch_joint": -0.07,
+      "elbow_pitch_joint": 0.02,
+      "head_pitch_joint": -0.1
+     },
+     "duration": 0.45,
+     "arrival": "through",
+     "marker": "wave_out"
+    },
+    {
+     "offsets": {
+      "base_yaw_joint": -0.28,
+      "head_roll_joint": 0.14,
+      "shoulder_pitch_joint": -0.07,
+      "elbow_pitch_joint": 0.02,
+      "head_pitch_joint": -0.1
+     },
+     "duration": 0.6,
+     "arrival": "through",
+     "marker": "wave_across"
+    },
+    {
+     "offsets": {
+      "base_yaw_joint": 0.28,
+      "head_roll_joint": -0.14,
+      "shoulder_pitch_joint": -0.07,
+      "elbow_pitch_joint": 0.02,
+      "head_pitch_joint": -0.1
+     },
+     "duration": 0.6,
+     "arrival": "through",
+     "marker": "wave_return"
+    },
+    {
+     "offsets": {
+      "shoulder_pitch_joint": -0.05,
+      "elbow_pitch_joint": 0.015,
+      "head_pitch_joint": 0.05
+     },
+     "duration": 0.45,
+     "arrival": "settle",
+     "hold": 0.3,
+     "marker": "wave_nod"
+    },
+    {
+     "offsets": {},
+     "duration": 1.3,
+     "arrival": "settle"
+    }
+   ]
+  },
+  "yawn": {
+   "name": "yawn",
+   "description": "Dip, rise tall with the head up, hold, then sink back.",
+   "space": "anchor_relative",
+   "style": "living_idle",
+   "return_to_anchor": true,
+   "keyframes": [
+    {
+     "offsets": {
+      "head_pitch_joint": 0.06,
+      "elbow_pitch_joint": 0.04
+     },
+     "duration": 0.35,
+     "arrival": "through"
+    },
+    {
+     "offsets": {
+      "head_pitch_joint": -0.32,
+      "elbow_pitch_joint": -0.26,
+      "shoulder_pitch_joint": -0.06
+     },
+     "duration": 1.2,
+     "arrival": "settle",
+     "hold": 0.7,
+     "marker": "yawn"
+    },
+    {
+     "offsets": {
+      "head_pitch_joint": 0.1,
+      "elbow_pitch_joint": 0.06,
+      "shoulder_pitch_joint": -0.02
+     },
+     "duration": 1.2,
+     "arrival": "through"
+    },
+    {
+     "offsets": {},
+     "duration": 0.7,
+     "arrival": "settle"
+    }
+   ]
+  }
+ }
+}

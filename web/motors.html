@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TNKR · Motors · Orion</title>
+<style>
+  :root { --bg:#0e1013; --panel:#16191e; --line:#2a2f38; --text:#e6e3dd; --muted:#8a909b; --amber:#ffb547; --green:#5ee08a; --red:#ff5c5c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, Segoe UI, sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 18px; }
+  h1 { font-size: 20px; letter-spacing: .2em; margin: 0 0 4px; }
+  h1 small { letter-spacing: 0; font-weight: 400; color: var(--muted); font-size: 13px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 0 0 10px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 14px 0; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  button { font: inherit; color: var(--text); background: #232831; border: 1px solid var(--line); border-radius: 9px; padding: 10px 16px; cursor: pointer; }
+  button:hover { border-color: #47505f; }
+  button.primary { background: var(--amber); color: #1a1206; border-color: var(--amber); font-weight: 700; }
+  button.pick.on { border-color: var(--amber); color: var(--amber); }
+  button:disabled { opacity: .45; cursor: wait; }
+  input { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; }
+  #url { flex: 1; min-width: 200px; }
+  #newId { width: 90px; font-size: 20px; text-align: center; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #555; display: inline-block; }
+  .dot.ok { background: var(--green); } .dot.bad { background: var(--red); }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  td.id { font-size: 22px; font-weight: 800; color: var(--amber); width: 50px; }
+  .muted { color: var(--muted); } .ok { color: var(--green); } .bad { color: var(--red); } .warn { color: var(--amber); }
+  .msg { margin-top: 10px; font-weight: 600; min-height: 1.4em; }
+  .big { font-size: 17px; }
+  #log { font: 12px/1.5 ui-monospace, Consolas, monospace; color: var(--muted); max-height: 180px; overflow: auto; white-space: pre-wrap; }
+  .picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; margin: 10px 0; }
+  .picks button { padding: 8px; font-size: 13px; } .picks b { display: block; font-size: 18px; }
+  .rbar { position: relative; height: 14px; background: #0b0d10; border: 1px solid var(--line); border-radius: 7px; min-width: 160px; }
+  .rbar .urdf { position: absolute; top: 3px; bottom: 3px; background: #2e3440; border-radius: 4px; }
+  .rbar .seen { position: absolute; top: 0; bottom: 0; background: var(--amber); opacity: .75; border-radius: 6px; }
+  .rbar .cur { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1px; background: #fff; border-radius: 2px; }
+  #rangeTable .rev { padding: 5px 9px; font-size: 13px; white-space: nowrap; }
+  #rangeTable .rev.on { border-color: var(--amber); color: var(--amber); }
+  #rangeTable td { padding: 7px 6px; } #rangeTable td.n { white-space: nowrap; }
+  #offTable td { padding: 6px; } #offTable .off { padding: 5px 8px; font-size: 13px; min-width: 46px; }
+</style>
+  <link rel="stylesheet" href="tnkr.css" />
+</head>
+<body>
+<div class="wrap">
+  <h1 class="tnkr-h1"><img src="img/tnkr/LOGOC.svg" alt="tnkr" /><span>Motor setup</span><small>orion · lamp-01</small></h1>
+  <div class="row muted" style="margin:8px 0 0">
+    <span id="dot" class="dot"></span>
+    <input id="url" spellcheck="false" />
+    <span id="status">checking…</span>
+  </div>
+
+  <div class="card">
+    <h2>1 · Motors on the bus</h2>
+    <div class="row">
+      <button id="scanBtn" class="primary">Scan all motors</button>
+      <label class="row muted"><input type="checkbox" id="live" /> live readings</label>
+      <span id="scanInfo" class="muted"></span>
+    </div>
+    <div id="table" style="margin-top:12px" class="muted">Press <b>Scan all motors</b>. It checks every ID (0-253) and takes about 3 seconds.</div>
+  </div>
+
+  <div class="card">
+    <h2>2 · Set the ID of a single motor</h2>
+    <p class="muted" style="margin-top:0">Plug in <b>only one motor</b>. Pick a joint (or type any ID), then press Set ID. The new ID is saved in the motor and kept after power-off. Torque stays off; nothing moves.</p>
+    <div class="picks" id="picks"></div>
+    <div class="row">
+      <span class="big">New ID</span>
+      <input id="newId" type="number" min="0" max="252" value="1" />
+      <button id="setBtn" class="primary">Set ID</button>
+    </div>
+    <div id="setMsg" class="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>3 · Calibrate, step A: set the centre</h2>
+    <p class="muted" style="margin-top:0">Like an SO-100 calibration: first hold the arm in its centre pose so each motor reads the middle of its range (2047), then (step B) sweep every joint to record its real range. The 3D model, poses and motions line up with the real lamp afterwards.</p>
+    <div class="row" style="margin:6px 0 10px">
+      <label class="row"><input type="radio" name="calpose" value="upright" checked /> <b>Upright</b>: arm straight up, centred</label>
+      <label class="row"><input type="radio" name="calpose" value="rest" /> <b>Folded rest</b> (Orion default)</label>
+    </div>
+    <div id="cal-upright" class="row" style="gap:14px;align-items:flex-start;margin:10px 0">
+      <svg viewBox="0 0 200 260" style="width:100%;max-width:220px;background:#fff;border-radius:8px"><rect x="45" y="225" width="110" height="26" rx="5" fill="#5aa9c9"/><rect x="88" y="212" width="24" height="14" fill="#4a90ad"/><rect x="92" y="60" width="16" height="155" rx="7" fill="#5aa9c9"/><circle cx="100" cy="207" r="8" fill="#888"/><circle cx="100" cy="135" r="8" fill="#888"/><circle cx="100" cy="64" r="8" fill="#888"/><path d="M96 44 L150 28 L158 80 L104 70 Z" fill="#5aa9c9"/><ellipse cx="154" cy="54" rx="6" ry="26" fill="#ffe9a8"/><path d="M162 54 h26" stroke="#e0a030" stroke-width="3" marker-end="url(#a)"/><defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#e0a030"/></marker></defs><text x="100" y="20" font-size="12" text-anchor="middle" fill="#333">side view · light points forward</text></svg>
+      <ol style="margin:0;padding-left:18px;flex:1;min-width:220px;line-height:1.6">
+        <li><b>Base</b> facing straight forward (centre).</li>
+        <li><b>Lower and upper arm</b> in one straight vertical line, as tall as it goes.</li>
+        <li><b>Head</b> level, the light pointing straight forward (not up or down).</li>
+        <li><b>Head roll</b> centred, the shade not tilted sideways.</li>
+        <li>Hold it there gently with one hand and keep it as still as you can for 3 s.</li>
+      </ol>
+    </div>
+    <div id="cal-rest" class="row" style="gap:10px;margin:10px 0;display:none">
+      <figure style="margin:0;flex:1;min-width:200px"><img src="img/v2-rest-side.png" alt="Orion rest pose, side view" style="width:100%;border-radius:8px;background:#fff" /><figcaption class="muted" style="font-size:12px">Rest pose · side</figcaption></figure>
+      <figure style="margin:0;flex:1;min-width:200px"><img src="img/v2-rest-front.png" alt="Orion rest pose, front view" style="width:100%;border-radius:8px;background:#fff" /><figcaption class="muted" style="font-size:12px">Rest pose · front</figcaption></figure>
+    </div>
+    <p class="warn" style="margin:6px 0">Torque stays off. It checks for 2 s of stillness, and puts the old values back if anything doesn't verify. Upright allows a little hand wobble (about 2°).</p>
+    <div id="zeroList" class="row" style="margin:10px 0"><span class="muted">Scan first to choose motors.</span></div>
+    <button id="zeroBtn" class="primary" disabled>Set centre for selected motors</button>
+    <div id="zeroMsg" class="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>4 · Calibrate, step B: record the ranges</h2>
+    <p class="muted" style="margin-top:0">Torque stays off. Press <b>Start recording</b>, then move each joint slowly by hand all the way to <b>both</b> of its end stops (as far as it can go without forcing or hitting another part). Press <b>Save ranges</b> when every bar is filled. The ranges are saved on Orion and written into each motor as hard limits; the dashboard keeps about 1.5° clear of each end.</p>
+    <table id="rangeTable"><tr><td class="muted">Loading…</td></tr></table>
+    <div class="row" style="margin-top:12px">
+      <button id="rangeStart" class="primary">Start recording</button>
+      <button id="rangeSave" class="primary" disabled>Save ranges</button>
+      <button id="rangeCancel" disabled>Cancel</button>
+    </div>
+    <div id="rangeMsg" class="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>5 · Line up the 3D model (offset)</h2>
+    <p class="muted" style="margin-top:0">If a joint in the 3D model sits at a different angle from the real one, shift it here until they match. This only changes how the angle is read (nothing is written to the motor) and works with torque on: the real arm doesn't move.</p>
+    <table id="offTable"><tr><td class="muted">Loading…</td></tr></table>
+    <div id="offMsg" class="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>Log</h2>
+    <div id="log"></div>
+  </div>
+  <p class="muted">Main dashboard: <a href="index.html" style="color:var(--amber)">3D control</a> · <a href="leds.html" style="color:var(--amber)">LED strip</a></p>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const JOINTS = [
+  [1, 'Base yaw', 'base_yaw_joint'], [2, 'Shoulder', 'shoulder_pitch_joint'], [3, 'Elbow', 'elbow_pitch_joint'],
+  [4, 'Head pitch', 'head_pitch_joint'], [5, 'Head roll', 'head_roll_joint'],
+];
+const nameOf = (id) => (JOINTS.find((j) => j[0] === id) || [])[1];
+let found = [];      // IDs from the last scan
+let liveTimer = null;
+
+// The bridge serves this page on :8765. Opened from anywhere else, point at orion.local.
+const saved = localStorage.getItem('orion.motorsUrl');
+$('#url').value = location.protocol.startsWith('http') && location.port !== '5181' ? location.origin : saved || (() => { try { const u = new URL(JSON.parse(localStorage.getItem('orion.ws'))); return (u.protocol === 'wss:' ? 'https://' : 'http://') + u.host; } catch { return 'http://orion.local:8765'; } })();
+$('#url').onchange = () => { localStorage.setItem('orion.motorsUrl', $('#url').value.trim()); checkStatus(); };
+const base = () => $('#url').value.trim().replace(/\/$/, '');
+
+function log(text, cls = '') {
+  const line = document.createElement('div');
+  line.className = cls;
+  line.textContent = `${new Date().toLocaleTimeString()}  ${text}`;
+  $('#log').prepend(line);
+}
+
+async function api(path, method = 'GET') {
+  const res = await fetch(base() + path, { method, cache: 'no-store' });
+  const data = await res.json();
+  if (data.error) throw new Error(data.error);
+  return data;
+}
+
+async function checkStatus() {
+  try {
+    const s = await api('/api/status');
+    $('#dot').className = 'dot ' + (s.connected ? 'ok' : 'bad');
+    $('#status').textContent = s.connected ? `bus on ${s.port}${s.sim ? ' (SIMULATED)' : ''}` : s.status;
+  } catch (e) {
+    $('#dot').className = 'dot bad';
+    $('#status').textContent = 'bridge not reachable';
+  }
+}
+
+function renderTable(motors, garbled = []) {
+  if (!motors.length && !garbled.length) {
+    $('#table').innerHTML = '<span class="bad big">No motors answered.</span><br><span class="muted">Check the motor cable and that the motor power supply is on.</span>';
+    return;
+  }
+  const dupIds = motors.map((m) => m.id).filter((id, i, a) => a.indexOf(id) !== i);
+  let html = `<table><tr><th>ID</th><th>joint</th><th>angle</th><th>volts</th><th>temp</th><th>torque</th><th>model</th></tr>`;
+  for (const m of motors) {
+    html += `<tr><td class="id">${m.id}</td>
+      <td>${nameOf(m.id) || '<span class="warn">not an Orion ID</span>'}</td>
+      <td>${m.online ? m.deg + '°' : '<span class="bad">bad signal</span>'}</td>
+      <td class="${m.volt && (m.volt < 6 || m.volt > 8.4) ? 'warn' : ''}">${m.volt ?? '–'} V</td>
+      <td class="${m.temp >= 55 ? 'bad' : ''}">${m.temp ?? '–'} °C</td>
+      <td>${m.torque ? '<span class="warn">on</span>' : 'off'}</td>
+      <td class="muted">${m.model === 777 ? 'STS3215' : m.model ?? '?'}</td></tr>`;
+  }
+  html += '</table>';
+  for (const id of garbled) {
+    html += `<p class="bad big">⚠ ID ${id}: corrupted replies</p><p class="muted">A motor set to ID ${id} is on the bus, but its signal is garbled. Either its cable is loose or damaged (reseat both ends), or two motors share ID ${id}. Setting an ID is blocked until only one motor answers cleanly.</p>`;
+  }
+  const flaky = motors.filter((m) => !m.online).map((m) => m.id);
+  if (flaky.length) html += `<p class="warn">ID ${flaky.join(', ')} answered a ping but not a read: bad signal, check that motor's cable.</p>`;
+  if (motors.length === 1 && !garbled.length && !flaky.length) html += `<p class="ok">Exactly one motor connected (ID ${motors[0].id}). You can set its ID below.</p>`;
+  if (motors.length > 1) html += `<p class="muted">${motors.length} motors connected. To change an ID, connect only that motor.</p>`;
+  $('#table').innerHTML = html;
+}
+
+async function scan() {
+  $('#scanBtn').disabled = true;
+  $('#scanInfo').textContent = 'scanning IDs 0-253…';
+  try {
+    const r = await api('/api/scan');
+    found = r.motors.map((m) => m.id);
+    renderTable(r.motors, r.garbled);
+    renderZeroList(r.motors);
+    log(`Scan: ${r.motors.length ? 'found ID ' + found.join(', ') : 'no motors'}${r.garbled.length ? ' · ID clash on ' + r.garbled.join(',') : ''}`, r.garbled.length ? 'bad' : '');
+    $('#scanInfo').textContent = `found ${r.motors.length}`;
+  } catch (e) {
+    $('#table').innerHTML = `<span class="bad">${e.message}</span>`;
+    log('Scan failed: ' + e.message, 'bad');
+    $('#scanInfo').textContent = '';
+  }
+  $('#scanBtn').disabled = false;
+}
+
+async function liveTick() {
+  if (!found.length) return;
+  try { renderTable((await api('/api/read?ids=' + found.join(','))).motors); } catch (e) { $('#scanInfo').textContent = e.message; }
+}
+$('#live').onchange = (e) => {
+  clearInterval(liveTimer);
+  if (e.target.checked) { if (!found.length) log('Scan first, then live readings follow the motors it found.'); liveTimer = setInterval(liveTick, 400); }
+};
+
+for (const [id, name] of JOINTS) {
+  const b = document.createElement('button');
+  b.className = 'pick';
+  b.innerHTML = `<b>${id}</b>${name}`;
+  b.onclick = () => { $('#newId').value = id; markPick(); };
+  $('#picks').append(b);
+}
+function markPick() {
+  const v = +$('#newId').value;
+  document.querySelectorAll('.pick').forEach((b, i) => b.classList.toggle('on', JOINTS[i][0] === v));
+}
+$('#newId').oninput = markPick;
+markPick();
+
+$('#setBtn').onclick = async () => {
+  const id = +$('#newId').value;
+  if (!(id >= 0 && id <= 252)) return ($('#setMsg').innerHTML = '<span class="bad">ID must be 0-252</span>');
+  const wasLive = $('#live').checked;
+  clearInterval(liveTimer);
+  $('#setBtn').disabled = true;
+  $('#setMsg').innerHTML = '<span class="muted">Checking for exactly one motor, then writing…</span>';
+  try {
+    const r = await api('/api/set_id?id=' + id, 'POST');
+    $('#setMsg').innerHTML = `<span class="${r.ok ? 'ok' : 'bad'}">${r.ok ? '✓ ' : '✕ '}${r.msg}</span>`;
+    log(r.msg, r.ok ? 'ok' : 'bad');
+    if (r.ok) await scan();
+  } catch (e) {
+    $('#setMsg').innerHTML = `<span class="bad">✕ ${e.message}</span>`;
+    log('Set ID failed: ' + e.message, 'bad');
+  }
+  $('#setBtn').disabled = false;
+  if (wasLive) liveTimer = setInterval(liveTick, 400);
+};
+$('#scanBtn').onclick = scan;
+
+// ---------------------------------------------------------------- ranges
+const RJOINTS = [['base_yaw_joint', 'Base yaw'], ['shoulder_pitch_joint', 'Shoulder'], ['elbow_pitch_joint', 'Elbow'], ['head_pitch_joint', 'Head pitch'], ['head_roll_joint', 'Head roll']];
+const deg = (r) => (r * 180) / Math.PI;
+let rangeTimer = null;
+async function rangeRefresh() {
+  let c;
+  try { c = await api('/api/calibration'); } catch (e) { $('#rangeTable').innerHTML = '<tr><td class="bad">' + e.message + '</td></tr>'; return; }
+  const rec = c.recording;
+  $('#rangeStart').disabled = rec; $('#rangeSave').disabled = !rec; $('#rangeCancel').disabled = !rec;
+  if (rec && !rangeTimer) rangeTimer = setInterval(rangeRefresh, 200);
+  if (!rec && rangeTimer) { clearInterval(rangeTimer); rangeTimer = null; }
+  const X = (d) => Math.max(0, Math.min(100, ((d + 180) / 360) * 100));
+  const k = (2 * Math.PI) / 4096;
+  const rows = RJOINTS.map(([n, label]) => {
+    const j = c.joints[n]; if (!j) return '';
+    const cur = j.raw != null ? deg(j.home + (j.raw - 2047) * k) : null;
+    const seen = j.seenDeg ? [Math.min(...j.seenDeg), Math.max(...j.seenDeg)] : null;
+    const span = seen ? seen[1] - seen[0] : 0;
+    const status = !j.online ? '<span class="bad">offline</span>'
+      : rec ? (j.seen ? (span >= 9 ? '<span class="ok">' + seen[0].toFixed(0) + '° … ' + seen[1].toFixed(0) + '°</span>' : '<span class="warn">move it</span>') : '<span class="muted">not selected</span>')
+      : j.saved ? '<span class="ok">' + deg(j.min).toFixed(0) + '° … ' + deg(j.max).toFixed(0) + '° (calibrated)</span>'
+      : '<span class="muted">' + deg(j.urdfMin).toFixed(0) + '° … ' + deg(j.urdfMax).toFixed(0) + '° (model default)</span>';
+    const bar = '<div class="rbar"><div class="urdf" style="left:' + X(deg(j.urdfMin)) + '%;width:' + (X(deg(j.urdfMax)) - X(deg(j.urdfMin))) + '%"></div>'
+      + (seen ? '<div class="seen" style="left:' + X(seen[0]) + '%;width:' + Math.max(0.5, X(seen[1]) - X(seen[0])) + '%"></div>'
+        : j.saved ? '<div class="seen" style="opacity:.35;left:' + X(deg(j.min)) + '%;width:' + (X(deg(j.max)) - X(deg(j.min))) + '%"></div>' : '')
+      + (cur != null ? '<div class="cur" style="left:' + X(cur) + '%"></div>' : '') + '</div>';
+    return '<tr><td class="n"><b>ID ' + j.id + '</b> ' + label + '</td><td style="width:60px;text-align:right">' + (cur != null ? cur.toFixed(1) + '°' : '–') + '</td><td style="width:45%">' + bar + '</td><td class="n">' + status + '</td><td><button class="rev' + (j.reversed ? ' on' : '') + '" data-j="' + n + '" data-r="' + (j.reversed ? 0 : 1) + '" ' + (rec ? 'disabled' : '') + ' title="Flip which way this motor turns compared with the 3D model">' + (j.reversed ? '⇄ Reversed' : '⇄ Reverse') + '</button></td></tr>';
+  });
+  $('#rangeTable').innerHTML = '<tr><th>Joint</th><th style="text-align:right">Now</th><th>Range <span class="muted" style="font-weight:400">(grey: model, amber: recorded, white: now)</span></th><th>Status</th><th>Direction</th></tr>' + rows.join('');
+  document.querySelectorAll('#rangeTable .rev').forEach((b) => (b.onclick = () => reverseJoint(b.dataset.j, b.dataset.r === '1')));
+  // offsets: rebuild buttons only when the joint list changes, so clicks aren't lost to the 200 ms refresh
+  const off = $('#offTable');
+  if (!off.dataset.built) {
+    off.dataset.built = '1';
+    off.innerHTML = '<tr><th>Joint</th><th style="text-align:right">Now</th><th style="text-align:right">Centre</th><th>Shift the 3D joint by</th></tr>' + RJOINTS.map(([n, label]) =>
+      '<tr><td class="n"><b>' + label + '</b></td><td class="n" style="text-align:right" data-now="' + n + '">–</td><td class="n muted" style="text-align:right" data-home="' + n + '">–</td><td class="n">'
+      + [-90, -10, -1, 1, 10, 90].map((d) => '<button class="off" data-j="' + n + '" data-d="' + d + '">' + (d > 0 ? '+' : '−') + Math.abs(d) + '°</button>').join(' ') + '</td></tr>').join('');
+    off.querySelectorAll('.off').forEach((b) => (b.onclick = () => shiftOffset(b.dataset.j, +b.dataset.d)));
+  }
+  for (const [n] of RJOINTS) {
+    const j = c.joints[n]; if (!j) continue;
+    const cur = j.raw != null ? deg(j.home) + (j.raw - 2047) * (j.reversed ? -1 : 1) * 360 / 4096 : null;
+    off.querySelector('[data-now="' + n + '"]').textContent = cur != null ? cur.toFixed(1) + '°' : '–';
+    off.querySelector('[data-home="' + n + '"]').textContent = deg(j.home).toFixed(1) + '°';
+    off.querySelectorAll('.off[data-j="' + n + '"]').forEach((b) => (b.disabled = rec));
+  }
+}
+async function shiftOffset(n, d) {
+  try {
+    const r = await api('/api/offset?joint=' + n + '&delta=' + d, 'POST');
+    $('#offMsg').innerHTML = '<span class="' + (r.ok ? 'ok' : 'bad') + '">' + (r.ok ? '✓ ' : '✕ ') + r.msg + '</span>';
+    log(r.msg, r.ok ? 'ok' : 'bad');
+  } catch (e) { $('#offMsg').innerHTML = '<span class="bad">✕ ' + e.message + '</span>'; }
+  rangeRefresh();
+}
+async function reverseJoint(n, rev) {
+  const label = (RJOINTS.find((x) => x[0] === n) || [, n])[1];
+  if (!confirm(label + ': ' + (rev ? 'reverse' : 'un-reverse') + ' its direction?\n\nDo this if the real joint moves the opposite way to the 3D model. The motor keeps holding where it is.')) return;
+  try {
+    const r = await api('/api/direction?joint=' + n + '&reverse=' + (rev ? 1 : 0), 'POST');
+    $('#rangeMsg').innerHTML = '<span class="' + (r.ok ? 'ok' : 'bad') + '">' + (r.ok ? '✓ ' : '✕ ') + r.msg + '</span>';
+    log(r.msg, r.ok ? 'ok' : 'bad');
+  } catch (e) { $('#rangeMsg').innerHTML = '<span class="bad">✕ ' + e.message + '</span>'; }
+  rangeRefresh();
+}
+$('#rangeStart').onclick = async () => {
+  const joints = RJOINTS.map(([n]) => n).join(',');
+  try {
+    const r = await api('/api/range/start?joints=' + joints, 'POST');
+    $('#rangeMsg').innerHTML = '<span class="' + (r.ok ? 'warn' : 'bad') + '">' + r.msg + '</span>';
+    log(r.msg, r.ok ? '' : 'bad');
+  } catch (e) { $('#rangeMsg').innerHTML = '<span class="bad">✕ ' + e.message + '</span>'; }
+  rangeRefresh();
+};
+$('#rangeSave').onclick = async () => {
+  if (!confirm('Save these ranges?\n\nThey are written into each motor as hard limits. Joints you did not move keep their old range.')) return;
+  try {
+    const r = await api('/api/range/save', 'POST');
+    $('#rangeMsg').innerHTML = '<span class="' + (r.ok ? 'ok' : 'bad') + '">' + (r.ok ? '✓ ' : '✕ ') + r.msg + '</span>';
+    log(r.msg, r.ok ? 'ok' : 'bad');
+  } catch (e) { $('#rangeMsg').innerHTML = '<span class="bad">✕ ' + e.message + '</span>'; }
+  rangeRefresh();
+};
+$('#rangeCancel').onclick = async () => {
+  const r = await api('/api/range/cancel', 'POST');
+  $('#rangeMsg').innerHTML = '<span class="muted">' + r.msg + '</span>';
+  rangeRefresh();
+};
+rangeRefresh();
+setInterval(() => { if (!rangeTimer && !document.hidden) rangeRefresh(); }, 1000); // keep "Now" readings fresh
+document.querySelectorAll('input[name=calpose]').forEach((r) => (r.onchange = () => {
+  const up = document.querySelector('input[name=calpose]:checked').value === 'upright';
+  $('#cal-upright').style.display = up ? '' : 'none';
+  $('#cal-rest').style.display = up ? 'none' : '';
+}));
+
+function renderZeroList(motors) {
+  const ok = motors.filter((m) => m.online);
+  $('#zeroList').innerHTML = ok.length
+    ? ok.map((m) => `<label class="row" style="border:1px solid var(--line);border-radius:8px;padding:6px 10px">
+        <input type="checkbox" class="zid" value="${m.id}" checked /> <b>ID ${m.id}</b> ${nameOf(m.id) || ''} <span class="muted">${m.deg}°</span></label>`).join('')
+    : '<span class="muted">No motors to zero.</span>';
+  $('#zeroBtn').disabled = !ok.length;
+}
+$('#zeroBtn').onclick = async () => {
+  const ids = [...document.querySelectorAll('.zid:checked')].map((c) => +c.value);
+  if (!ids.length) return ($('#zeroMsg').innerHTML = '<span class="bad">Tick at least one motor.</span>');
+  const names = ids.map((i) => `ID ${i}${nameOf(i) ? ' (' + nameOf(i) + ')' : ''}`).join(', ');
+  const pose = document.querySelector('input[name=calpose]:checked').value;
+  const poseText = pose === 'upright' ? 'held upright: arm straight up, base and head centred, light pointing forward' : 'folded in the rest pose';
+  if (!confirm(`Calibrate ${names}?
+
+The lamp must be ${poseText}, and kept still.`)) return;
+  const wasLive = $('#live').checked;
+  clearInterval(liveTimer);
+  $('#zeroBtn').disabled = true;
+  $('#zeroMsg').innerHTML = '<span class="muted">Checking 2 s of stillness, then writing…</span>';
+  try {
+    const r = await api('/api/zero?ids=' + ids.join(',') + '&pose=' + pose, 'POST');
+    const detail = (r.readings || []).map((x) => `ID ${x.id}: ${x.before} → ${x.after}${x.goal != null && x.goal !== 2047 ? ' (want ' + x.goal + ')' : ''}`).join(' · ');
+    $('#zeroMsg').innerHTML = `<span class="${r.ok ? 'ok' : 'bad'}">${r.ok ? '✓ ' : '✕ '}${r.msg}</span>${detail ? `<div class="muted" style="font-weight:400">${detail}</div>` : ''}`;
+    log(r.msg + (detail ? ' ' + detail : ''), r.ok ? 'ok' : 'bad');
+    if (r.ok) { await scan(); rangeRefresh(); }
+  } catch (e) {
+    $('#zeroMsg').innerHTML = `<span class="bad">✕ ${e.message}</span>`;
+    log('Zero failed: ' + e.message, 'bad');
+  }
+  $('#zeroBtn').disabled = false;
+  if (wasLive) liveTimer = setInterval(liveTick, 400);
+};
+
+checkStatus();
+setInterval(checkStatus, 5000);
+</script>
+</body>
+</html>

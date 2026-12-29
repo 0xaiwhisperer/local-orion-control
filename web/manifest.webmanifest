@@ -1,0 +1,17 @@
+{
+  "name": "TNKR Robot Control",
+  "short_name": "TNKR",
+  "start_url": "./?focus",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#FAF5EF",
+  "theme_color": "#FAF5EF",
+  "icons": [
+    {
+      "src": "img/orion-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
