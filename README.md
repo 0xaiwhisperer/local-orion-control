@@ -44,7 +44,7 @@ To test without hardware, pass `--sim` (add `--sim-ids 1,2,3` to choose which fa
 ## Safety model (enforced by the bridge, not the page)
 
 - Targets are clamped to the limits in `v2-joints.json`.
-- Every joint is rate-limited to the speed slider value (hard cap 4 rad/s, `--velocity-cap`).
+- Every joint is rate-limited to the speed slider value (hard cap 7 rad/s, `--velocity-cap`).
 - Enabling torque first sets the goal to the measured position, so the arm doesn't jump.
 - If the controlling dashboard disconnects, the arm holds its position. Any connected page can E-STOP.
 - Only one dashboard controls the arm at a time.
@@ -60,3 +60,13 @@ The bridge opens the serial port exclusively. Stop it before running `oriond`, a
 | `web/` | Dashboard (`app.js`, `robot.js` URDF loader, `motion.js` trajectories and IK) |
 | `web/robot/` | URDF, meshes, and `library.json` exported from Orion's poses and motions |
 | `serve.js` | Local dev server |
+
+## Credits
+
+The Orion robot comes from [mofe64/orion](https://github.com/mofe64/orion). These files are taken or exported from that project, and the rights to them stay with its authors:
+
+- `web/robot/orion-v2.urdf` and `web/robot/meshes/`: the robot description and CAD meshes
+- `web/robot/library.json`: the poses and motions
+- `web/img/v2-rest-front.png` and `web/img/v2-rest-side.png`: the robot pictures
+
+The fonts (Manrope, Space Mono and Spectral) are used under the SIL Open Font License; the license texts are in `web/fonts/`. The TNKR name and logos belong to TNKR.
